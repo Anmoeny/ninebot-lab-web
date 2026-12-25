@@ -122,6 +122,18 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
 .risk{color:var(--warn);font-size:11px}
 .toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:rgba(38,38,38,.95);color:var(--text);font-size:12.5px;padding:9px 16px;border-radius:999px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .toast.show{opacity:1}
+/* 首次使用说明 */
+.guide-dlg{width:min(440px,calc(100vw - 28px));max-height:82dvh;padding:18px 18px 16px;overflow:auto;-webkit-overflow-scrolling:touch}
+.guide-dlg .dlg-title{font-size:18px;margin-bottom:4px}
+.guide-sub{font-size:12px;color:var(--dim);margin-bottom:12px}
+.guide-step{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--border)}
+.guide-step:first-of-type{border-top:0}
+.guide-num{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(36,124,255,.18);color:var(--accent-strong);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.guide-step b{display:block;font-size:13.5px;font-weight:600;color:var(--text)}
+.guide-step span{display:block;font-size:12px;color:var(--dim);line-height:1.6;margin-top:1px}
+.guide-warn{margin-top:12px;background:rgba(255,108,97,.12);color:var(--danger);font-size:11.5px;line-height:1.6;border-radius:10px;padding:9px 11px}
+.guide-dlg .dlg-actions{margin-top:14px}
+.guide-dlg .dlg-actions .btn{width:100%;padding:11px 16px;font-size:14px}
 
 </style>
 </head>
@@ -290,6 +302,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
         <div class="card-title"><span>关于</span><span class="tag">Web 版</span></div>
         <div class="note" style="margin-top:0">九号仪控网页版：纯本地运行，所有密钥 / 记录只保存在当前浏览器，不上传服务器。<br>已去掉：root 读取本机车辆库、氛围灯工坊、在线固件下载。<br>固件刷写保留 DIS / TFT 蓝牙 IAP（Encryption2 加密、CRC 校验、TFT 断点续传）。<br>TFT 的 Wi-Fi 高速通道浏览器无法实现，未移植。</div>
         <div class="note risk">写错固件会让控制器或仪表无法启动；救砖模式就是为这种情况准备的。请自备与车型匹配的固件并保持车辆通电。</div>
+        <button class="btn ghost block small" id="showGuideBtn">查看使用说明</button>
       </div>
     </section>
   </main>
@@ -317,6 +330,18 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
     <button class="btn ghost" id="confirmCancel">取消</button>
     <button class="btn primary" id="confirmOk" style="flex:none">确认</button>
   </div>
+</dialog>
+<dialog id="guideDlg" class="guide-dlg">
+  <div class="dlg-title">欢迎使用九号仪控 Web</div>
+  <div class="guide-sub">纯本地 Web Bluetooth 固件刷写工具 · 不上传任何数据</div>
+  <div class="guide-step"><div class="guide-num">1</div><div><b>准备浏览器与车辆</b><span>使用 Android / 桌面版 Chrome 或 Edge，并通过 HTTPS 打开（GitHub Pages 已提供）。打开手机蓝牙，车辆保持通电。</span></div></div>
+  <div class="guide-step"><div class="guide-num">2</div><div><b>扫描并连接车辆</b><span>点「扫描并连接车辆」，在弹窗里选中对应车辆完成 GATT 连接。首次配对需在 60 秒内按一下车辆 P 键；配对成功后密钥保存在本浏览器，下次免按键。</span></div></div>
+  <div class="guide-step"><div class="guide-num">3</div><div><b>读取车辆信息</b><span>连接后自动读出 SN 与仪表 / MCU / BMS / ECU 固件版本，并每 5 秒刷新电量与续航。</span></div></div>
+  <div class="guide-step"><div class="guide-num">4</div><div><b>刷写固件</b><span>在「连接刷写」页分别选择 DIS 控制器或 TFT 仪表固件并点写入。整包经 Encryption2 加密、CRC 校验；TFT 支持断点续传，写入中可停止。</span></div></div>
+  <div class="guide-step"><div class="guide-num">5</div><div><b>救砖模式</b><span>设备刷坏或无法启动时，进入「救砖模式」：自动连接、按键配对后直接刷写，不需要已保存的密钥。</span></div></div>
+  <div class="guide-step"><div class="guide-num">6</div><div><b>密钥与记录</b><span>密钥、设置和刷写记录只存在当前浏览器。可在「更多」里查看 / 清除密钥、复制运行日志；遇到问题把日志最后几行发给开发者。</span></div></div>
+  <div class="guide-warn">⚠ 刷错固件会让控制器或仪表无法启动，请确认固件与车型匹配、写入过程保持车辆通电，不要关闭页面或断开蓝牙。</div>
+  <div class="dlg-actions"><button class="btn primary" id="guideCloseBtn">我知道了，开始使用</button></div>
 </dialog>
 <div class="toast" id="toast"></div>
 
@@ -2436,7 +2461,34 @@ function initUI() {
   el('clearLogBtn').addEventListener('click', () => { S.logLines = []; el('logView').textContent = ''; });
 }
 
+const LS_GUIDE = 'nb_web_guide_v1';
+
+function openGuide() {
+  const dlg = el('guideDlg');
+  if (!dlg || dlg.open) return;
+  try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
+  dlg.scrollTop = 0;
+  requestAnimationFrame(() => { dlg.scrollTop = 0; });
+}
+
+function closeGuide() {
+  const dlg = el('guideDlg');
+  try { dlg.close(); } catch (e) {}
+  try { localStorage.setItem(LS_GUIDE, '1'); } catch (e) {}
+}
+
+function initGuide() {
+  const dlg = el('guideDlg');
+  el('guideCloseBtn').addEventListener('click', closeGuide);
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); closeGuide(); });
+  el('showGuideBtn').addEventListener('click', openGuide);
+  let seen = false;
+  try { seen = localStorage.getItem(LS_GUIDE) === '1'; } catch (e) {}
+  if (!seen) setTimeout(openGuide, 350);
+}
+
 function initApp() {
+  initGuide();
   S.client = new BleClient(listener);
   initUI();
   renderFiles();
