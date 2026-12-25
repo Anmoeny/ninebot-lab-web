@@ -136,6 +136,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
 .guide-num{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(36,124,255,.18);color:var(--accent-strong);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .guide-step b{display:block;font-size:13.5px;font-weight:600;color:var(--text)}
 .guide-step span{display:block;font-size:12px;color:var(--dim);line-height:1.6;margin-top:1px}
+.guide-h{font-size:13px;font-weight:600;color:var(--text);margin:12px 0 2px}
 .guide-warn{margin-top:12px;background:rgba(255,108,97,.12);color:var(--danger);font-size:11.5px;line-height:1.6;border-radius:10px;padding:9px 11px}
 .guide-dlg .dlg-actions{margin-top:14px;position:sticky;bottom:-16px;background:var(--dialog-bg);padding:10px 0 4px}
 .guide-dlg .dlg-actions .btn{width:100%;padding:11px 16px;font-size:14px}
@@ -232,6 +233,33 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
       <div class="card">
         <div class="card-title"><span>救砖模式</span><span class="tag">黑屏 / 关机可刷</span></div>
         <div class="note" style="margin-top:0">输入 14 位设备序列号，点「开始救砖」后直接进入配对并写入所选固件，不弹教程或确认。<br>本机有这台车的密钥会先免按键认证，没通过才回落按键配对（仪表黑屏按不了键时请手填密钥）。<br>配对成功后密钥会写入本机库，正常连接也能复用。</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>救砖使用说明</span><span class="tag">完整步骤</span></div>
+        <div class="note" style="margin-top:0"><b style="color:var(--text)">关键一条：</b>救砖不需要车辆正常开机，也不需要仪表停在哪一屏。整车通电就行——仪表黑屏、关机状态一样能刷。这种黑屏情况下仪表没屏可按键，所以只能靠密钥认证：本机存过这把密钥（或你在「本机密钥」里手填过）就能一路自动走完。</div>
+
+        <div class="guide-h">情况一 · 有密钥：全程免按键（含关机 / 黑屏）</div>
+        <div class="guide-step"><div class="guide-num">1</div><div><b>填设备序列号</b><span>在下方输入 14 位设备 SN（见仪表背面或车架铭牌），字母数字均可。</span></div></div>
+        <div class="guide-step"><div class="guide-num">2</div><div><b>选救砖固件</b><span>选择与车型匹配的固件（.bin），并选对类型：DIS 控制器 / TFT 仪表屏。</span></div></div>
+        <div class="guide-step"><div class="guide-num">3</div><div><b>准备车辆</b><span>整车通电（仪表黑屏也可以），打开手机蓝牙，手机贴近仪表，不要切后台或锁屏。</span></div></div>
+        <div class="guide-step"><div class="guide-num">4</div><div><b>开始救砖</b><span>点「开始救砖」，在弹出的浏览器蓝牙设备选择框里选中这台车，程序会用本机密钥免按键认证，认证通过直接开写。</span></div></div>
+
+        <div class="guide-h">情况二 · 没密钥：只能按键配对</div>
+        <div class="note" style="margin-top:0">手上有密钥的话先别走这段：把 32 位十六进制密钥粘进下方「本机密钥」输入框，即可走上面的免按键流程（认证成功后会自动保存到本浏览器）。</div>
+        <div class="guide-step"><div class="guide-num">1</div><div><b>填 SN、选固件、选类型</b><span>同情况一的前两步。</span></div></div>
+        <div class="guide-step"><div class="guide-num">2</div><div><b>让仪表停在密码界面</b><span>别退出这一屏，并在此时打开手机蓝牙。</span></div></div>
+        <div class="guide-step"><div class="guide-num">3</div><div><b>开始救砖并选设备</b><span>点「开始救砖」，在浏览器弹窗里选中这台车（黑屏 / 关机时广播名可能不含 SN，先勾选下方「不过滤名称」再找）。</span></div></div>
+        <div class="guide-step"><div class="guide-num">4</div><div><b>车辆通电并连按配对键</b><span>车辆通电的同时，快速连按仪表上的绿色配对键，配对窗口只有 60 秒。</span></div></div>
+
+        <div class="guide-h">要点</div>
+        <div class="note" style="margin-top:0">
+          · 仪表黑屏时按不了键，按键配对走不通——先填密钥，别在这里空等 60 秒。<br>
+          · 免按键失败会自动退回按键配对，只是多等一次超时，流程不会卡住。<br>
+          · 全程保持整车通电、手机贴近仪表；写入时不要切后台、锁屏或断开蓝牙。<br>
+          · 写入完成后仪表会自动重启；TFT 可中途停止，DIS 一旦开始只能等它跑完。<br>
+          · 配件与固件必须对得上，写错会让仪表起不来；救砖配对成功的密钥会写入本浏览器密钥库，正常连接也能复用。
+        </div>
       </div>
 
       <div class="card">
