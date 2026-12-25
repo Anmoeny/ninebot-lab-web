@@ -11,7 +11,23 @@
   --bg:#000000; --card:#1a1a1a; --card2:rgba(255,255,255,.08); --border:rgba(255,255,255,.14);
   --text:rgba(255,255,255,.9); --dim:rgba(255,255,255,.55); --sub:rgba(255,255,255,.4);
   --accent:#247cff; --accent-strong:#5c9dff; --on-accent:#ffffff; --warn:#ffc857; --danger:#ff6c61; --blue:#5c9dff;
+  --bar-bg:rgba(26,26,26,.92); --status-bg:rgba(26,26,26,.9); --panel-bg:rgba(30,30,30,.94);
+  --dialog-bg:#1e1e1e; --log-bg:#0d0d0d; --log-text:rgba(255,255,255,.72); --toast-bg:rgba(38,38,38,.95);
+  --sw-track:rgba(255,255,255,.22); --sw-thumb:#b3b3b3; --shadow:rgba(0,0,0,.6);
   --radius-card:12px; --radius-btn:22px; --radius-tile:10px;
+}
+html[data-theme="light"]{
+  --bg:#f0f1f2; --card:#ffffff; --card2:rgba(0,0,0,.05); --border:rgba(0,0,0,.12);
+  --text:rgba(0,0,0,.9); --dim:rgba(0,0,0,.55); --sub:rgba(0,0,0,.4);
+  --accent:#0066ff; --accent-strong:#0066ff; --on-accent:#ffffff; --warn:#b26a00; --danger:#db382c; --blue:#0066ff;
+  --bar-bg:rgba(255,255,255,.92); --status-bg:rgba(255,255,255,.9); --panel-bg:rgba(255,255,255,.95);
+  --dialog-bg:#ffffff; --log-bg:#f7f7f8; --log-text:rgba(0,0,0,.75); --toast-bg:rgba(40,40,40,.92);
+  --sw-track:rgba(0,0,0,.16); --sw-thumb:#ffffff; --shadow:rgba(0,0,0,.18);
+}
+html[data-theme="light"] .tabbar,html[data-theme="light"] .statusbar,html[data-theme="light"] .progress-card{box-shadow:0 8px 24px var(--shadow),inset 0 0 0 1px rgba(0,0,0,.06)}
+html[data-theme="light"] dialog{box-shadow:0 20px 50px rgba(0,0,0,.25)}
+@media (prefers-color-scheme: light){
+  html:not([data-theme="dark"]):not([data-theme="light"]){--bg:#f0f1f2}
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"OPPOSans","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.5}
@@ -51,8 +67,8 @@ body.at-bottom .progress-card{bottom:calc(62px + env(safe-area-inset-bottom))}
 .switch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
 .switch-title{font-size:14px;font-weight:600}
 .switch-sub{font-size:11.5px;color:var(--dim);margin-top:1px}
-.switch{flex:none;width:40px;height:24px;border-radius:999px;border:0;background:rgba(255,255,255,.22);position:relative;cursor:pointer;padding:0;transition:background .18s}
-.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#b3b3b3;transition:left .18s,background .18s}
+.switch{flex:none;width:40px;height:24px;border-radius:999px;border:0;background:var(--sw-track);position:relative;cursor:pointer;padding:0;transition:background .18s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--sw-thumb);transition:left .18s,background .18s}
 .switch.on{background:var(--accent)}
 .switch.on::after{left:19px;background:#fff}
 .tele-row{display:flex;gap:8px}
@@ -87,19 +103,19 @@ body.at-bottom .progress-card{bottom:calc(62px + env(safe-area-inset-bottom))}
 .kv:first-child{border-top:0}
 .kv .k{color:var(--dim)}
 .kv .v{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;text-align:right;word-break:break-all}
-.tabbar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(536px,calc(100vw - 24px));z-index:29;display:flex;border-radius:26px;background:rgba(26,26,26,.92);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .24s ease,opacity .24s ease;overflow:hidden}
+.tabbar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(536px,calc(100vw - 24px));z-index:29;display:flex;border-radius:26px;background:var(--bar-bg);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .24s ease,opacity .24s ease;overflow:hidden}
 .tabbar.tucked{transform:translate(-50%,160%);opacity:0;pointer-events:none}
 .tabbar button{flex:1;appearance:none;background:none;border:0;color:var(--dim);font-family:inherit;font-size:12px;padding:8px 0 9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:color .15s}
 .tabbar button .ico{font-size:18px;line-height:1}
 .tabbar button.on{color:var(--accent-strong)}
-.statusbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));transition:bottom .24s ease;width:min(536px,calc(100vw - 24px));z-index:28;font-size:12px;color:var(--text);padding:9px 14px;border-radius:999px;background:rgba(26,26,26,.9);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08);display:flex;align-items:center;gap:8px;line-height:1.35}
+.statusbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));transition:bottom .24s ease;width:min(536px,calc(100vw - 24px));z-index:28;font-size:12px;color:var(--text);padding:9px 14px;border-radius:999px;background:var(--status-bg);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08);display:flex;align-items:center;gap:8px;line-height:1.35}
 .statusbar .dot{width:6px;height:6px;border-radius:50%;background:var(--dim);flex:none}
 .statusbar #statusText{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .statusbar.ok .dot{background:var(--accent-strong)}
 .statusbar.warn .dot{background:var(--warn)}
 .statusbar.err .dot{background:var(--danger)}
 .statusbar.expanded #statusText{white-space:normal}
-.progress-card{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(130px + env(safe-area-inset-bottom));transition:bottom .24s ease;width:min(536px,calc(100vw - 24px));background:rgba(30,30,30,.94);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border-radius:16px;padding:13px 14px;box-shadow:0 12px 32px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);z-index:30}
+.progress-card{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(130px + env(safe-area-inset-bottom));transition:bottom .24s ease;width:min(536px,calc(100vw - 24px));background:var(--panel-bg);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border-radius:16px;padding:13px 14px;box-shadow:0 12px 32px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);z-index:30}
 .progress-card.hidden{display:none}
 .progress-head{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:600}
 .progress-head .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -111,8 +127,8 @@ body.at-bottom .progress-card{bottom:calc(62px + env(safe-area-inset-bottom))}
 .progress-card .btn{margin-top:9px}
 .banner{background:rgba(255,200,87,.14);color:var(--warn);font-size:12.5px;border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .hidden{display:none!important}
-.log-view{background:#0d0d0d;border-radius:10px;padding:9px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.55;color:rgba(255,255,255,.72);max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-all;margin:0}
-dialog{background:#1e1e1e;color:var(--text);border:0;border-radius:20px;padding:18px;width:min(360px,calc(100vw - 40px));font-family:inherit;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+.log-view{background:var(--log-bg);border-radius:10px;padding:9px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.55;color:var(--log-text);max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-all;margin:0}
+dialog{background:var(--dialog-bg);color:var(--text);border:0;border-radius:20px;padding:18px;width:min(360px,calc(100vw - 40px));font-family:inherit;box-shadow:0 20px 50px rgba(0,0,0,.7)}
 dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
 .dlg-title{font-size:16px;font-weight:700;margin-bottom:9px}
 .dlg-body{font-size:13px;color:var(--dim);line-height:1.7}
@@ -120,7 +136,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
 .dlg-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
 .dlg-actions .btn{padding:9px 16px;font-size:13px}
 .risk{color:var(--warn);font-size:11px}
-.toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:rgba(38,38,38,.95);color:var(--text);font-size:12.5px;padding:9px 16px;border-radius:999px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:var(--toast-bg);color:#fff;font-size:12.5px;padding:9px 16px;border-radius:999px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .toast.show{opacity:1}
 /* 首次使用说明 */
 .guide-dlg{width:min(440px,calc(100vw - 28px));max-height:82dvh;padding:18px 18px 16px;overflow:auto;-webkit-overflow-scrolling:touch}
@@ -282,6 +298,14 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
           <button class="switch" id="rawLogSwitch" role="switch" aria-checked="false"></button>
         </div>
         <div class="field" style="margin-top:12px;padding-top:11px;border-top:1px solid var(--border)">
+          <label>外观模式</label>
+          <div class="chips" id="themeChips">
+            <button class="chip" data-theme="auto">跟随系统</button>
+            <button class="chip" data-theme="light">浅色</button>
+            <button class="chip" data-theme="dark">深色</button>
+          </div>
+        </div>
+        <div class="field" style="margin-top:12px;padding-top:11px;border-top:1px solid var(--border)">
           <label>BLE 写入方式</label>
           <select id="chunkSelect">
             <option value="0">整帧单次写入（推荐）</option>
@@ -301,6 +325,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
       <div class="card">
         <div class="card-title"><span>关于</span><span class="tag">Web 版</span></div>
         <div class="note" style="margin-top:0">九号仪控网页版：纯本地运行，所有密钥 / 记录只保存在当前浏览器，不上传服务器。<br>已去掉：root 读取本机车辆库、氛围灯工坊、在线固件下载。<br>固件刷写保留 DIS / TFT 蓝牙 IAP（Encryption2 加密、CRC 校验、TFT 断点续传）。<br>TFT 的 Wi-Fi 高速通道浏览器无法实现，未移植。</div>
+        <div class="note">移植声明：本网页版移植自 Android 版「九号仪控（NinebotLab）」（github.com/Anmoeny/NinebotLab）；Android 版裁剪自上游 NinebotDebug（github.com/EVWD1337/NinebotDebug），遵循 MIT 许可证，版权归原作者所有。</div>
         <div class="note risk">写错固件会让控制器或仪表无法启动；救砖模式就是为这种情况准备的。请自备与车型匹配的固件并保持车辆通电。</div>
         <button class="btn ghost block small" id="showGuideBtn">查看使用说明</button>
       </div>
@@ -1283,7 +1308,7 @@ const LS_KEYS = 'nb_web_keys_v2';
 const LS_RESCUE_SN = 'nb_web_rescue_sn';
 
 function loadSettings() {
-  const def = { keyReuse: true, tftSafe: false, rawLog: false, chunkSize: 0 };
+  const def = { keyReuse: true, tftSafe: false, rawLog: false, chunkSize: 0, theme: 'auto' };
   // 已移除的 COUI 外观开关不保留
   try { return Object.assign(def, JSON.parse(localStorage.getItem(LS_SETTINGS) || '{}') || {}); }
   catch (e) { return def; }
@@ -1694,7 +1719,20 @@ async function renderRecords() {
     btn.addEventListener('click', async () => { await Vault.remove(btn.getAttribute('data-delrec')); renderRecords(); });
   });
 }
+function resolveTheme() {
+  const t = settings.theme || 'auto';
+  if (t === 'light' || t === 'dark') return t;
+  return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+}
+function applyTheme() {
+  const t = resolveTheme();
+  document.documentElement.dataset.theme = t;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', t === 'light' ? '#f0f1f2' : '#000000');
+}
 function renderSettingsUI() {
+  applyTheme();
+  document.querySelectorAll('#themeChips .chip').forEach(c => c.classList.toggle('on', c.getAttribute('data-theme') === (settings.theme || 'auto')));
   el('tftSafeSwitch').classList.toggle('on', !!settings.tftSafe);
   el('tftSafeSwitch').setAttribute('aria-checked', settings.tftSafe ? 'true' : 'false');
   el('rawLogSwitch').classList.toggle('on', !!settings.rawLog);
@@ -2443,6 +2481,20 @@ function initUI() {
     settings.rawLog = !settings.rawLog; saveSettings(); renderSettingsUI();
     log('[SET] 记录原始收发 ' + (settings.rawLog ? '开' : '关'));
   });
+  document.querySelectorAll('#themeChips .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      settings.theme = chip.getAttribute('data-theme') || 'auto';
+      saveSettings(); renderSettingsUI();
+      log('[SET] 外观模式 = ' + ({ auto: '跟随系统', light: '浅色', dark: '深色' })[settings.theme]);
+    });
+  });
+  if (window.matchMedia) {
+    try {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        if ((settings.theme || 'auto') === 'auto') applyTheme();
+      });
+    } catch (e) {}
+  }
   el('chunkSelect').addEventListener('change', () => {
     settings.chunkSize = parseInt(el('chunkSelect').value, 10) || 0;
     saveSettings();

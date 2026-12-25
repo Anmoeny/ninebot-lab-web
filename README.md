@@ -23,6 +23,12 @@ Android / 桌面版 Chrome 或 Edge，需要 HTTPS 环境（GitHub Pages 已提�
 
 ## 说明
 
-界面按 COUI 17（ColorOS 17）深色设计规范实现；底部页签与状态栏为悬浮胶囊，滑到页面最底部自动隐藏。
+界面按 COUI 17（ColorOS 17）设计规范实现，支持跟随系统 / 浅色 / 深色三种外观模式；底部页签与状态栏为悬浮胶囊，滑到页面最底部自动隐藏。首次打开会弹出使用说明，可在「更多 → 关于」里重新查看。
+
+## 移植声明
+
+- 本项目移植自 Android 版「九号仪控（NinebotLab）」：<https://github.com/Anmoeny/NinebotLab>
+- Android 版裁剪自上游 NinebotDebug：<https://github.com/EVWD1337/NinebotDebug>
+- 上述项目与本项目均遵循 MIT 许可证（见 [LICENSE](LICENSE)），版权归原作者所有；本网页版仅做协议移植与界面重写，与九号公司（Ninebot / Segway）无关。
 
 写错固件会让控制器或仪表无法启动，请自备与车型匹配的固件并保持车辆通电。
